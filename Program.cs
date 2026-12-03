@@ -5,7 +5,7 @@ app.MapGet("/", () => "API Ordinario funcionando");
 
 app.MapGet("/api/info", () => new {
     app = "ApiOrdinario",
-    version = "1.0",
+    version = "2.0",
     mensaje = "Desplegada con Docker y GitHub Actions",
     fechaUtc = DateTime.UtcNow
 });
@@ -20,6 +20,10 @@ app.MapPost("/api/productos", (Producto p) => {
     productos.Add(p);
     return Results.Created($"/api/productos/{p.Id}", p);
 });
+
+
+app.MapGet("/api/saludo", () => "Hola desde Azure");
+
 
 app.Run();
 
